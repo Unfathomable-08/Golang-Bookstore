@@ -3,6 +3,7 @@ module github.com/unfathomable-08/golang-bookstore
 go 1.25.3
 
 require (
+	github.com/go-chi/chi/v5 v5.2.3 // indirect
 	github.com/golang/snappy v0.0.4 // indirect
 	github.com/joho/godotenv v1.5.1 // indirect
 	github.com/klauspost/compress v1.16.7 // indirect

@@ -1,11 +1,13 @@
 package main
 
 import (
-	"fmt"
 	"log"
+	"net/http"
 
+	"github.com/go-chi/chi/v5"
 	"github.com/joho/godotenv"
 	"github.com/unfathomable-08/golang-bookstore/pkg/lib"
+	"github.com/unfathomable-08/golang-bookstore/pkg/routes"
 )
 
 func main() {
@@ -15,5 +17,10 @@ func main() {
 
 	db := lib.ConnectMongo()
 
-	fmt.Println(db)
+	router := chi.NewRouter()
+
+	routes.BookRoutes(router, db)
+
+	log.Println("Server running on :8080")
+	http.ListenAndServe(":8080", router)
 }
